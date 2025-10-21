@@ -75,7 +75,7 @@ const permission = {
         // 改写直接使用路由配置
         const accessedRouters = asyncRouterMap
         commit('SET_ROUTERS', accessedRouters)
-        resolve()
+        resolve(accessedRouters)
       })
     }
   }
