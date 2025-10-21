@@ -33,10 +33,13 @@
             ] }]"
           />
         </a-form-item>
+        <a-form-item label="备注信息" :labelCol="labelCol" :wrapperCol="wrapperCol" extra="仅超管后台可见">
+          <a-input v-decorator="['remark']" />
+        </a-form-item>
         <a-form-item label="排序" :labelCol="labelCol" :wrapperCol="wrapperCol" extra="数字越小越靠前">
           <a-input-number
             :min="0"
-            v-decorator="['sort', {initialValue: 100, rules: [{required: true, message: '请输入至少1个数字'}]}]"
+            v-decorator="['sort', { initialValue: 100, rules: [{ required: true, message: '请输入至少1个数字' }] }]"
           />
         </a-form-item>
       </a-form>
@@ -75,12 +78,11 @@ export default {
 
     // 设置默认值
     setFieldsValue () {
-      this.$nextTick(() => {
-        this.form.setFieldsValue({
-          'sort': this.record['sort'],
-          'user_name': this.record['superUser']['user_name'],
-        })
-      })
+      this.$nextTick(() => this.form.setFieldsValue({
+        'remark': this.record['remark'],
+        'sort': this.record['sort'],
+        'user_name': this.record['superUser']['user_name'],
+      }))
     },
 
     // 确认按钮

@@ -13,6 +13,18 @@
       showPagination="auto"
       :pageSize="15"
     >
+      <!-- 账户名 -->
+      <template slot="user_name" slot-scope="item">
+        <span>{{ item.superUser.user_name }}</span>
+      </template>
+      <!-- 备注信息 -->
+      <template slot="remark" slot-scope="text">
+        <a-tooltip>
+          <template v-if="text" slot="title">{{ text ? text : '--' }}</template>
+          <p class="twoline-hide" style="width: 150px;">{{ text ? text : '--' }}</p>
+        </a-tooltip>
+      </template>
+      <!-- 操作菜单 -->
       <span class="actions" slot="action" slot-scope="text, item">
         <a @click="handleInto(item)">进入商城</a>
         <a-dropdown>
@@ -64,11 +76,24 @@ export default {
       columns: [
         {
           title: '商城ID',
-          dataIndex: 'store_id'
+          dataIndex: 'store_id',
+          width: '120px'
         },
         {
           title: '商城名称',
-          dataIndex: 'store_name'
+          dataIndex: 'store_name',
+          width: '200px'
+        },
+        {
+          title: '账户名',
+          // dataIndex: 'user_name',
+          scopedSlots: { customRender: 'user_name' },
+          width: '180px'
+        },
+        {
+          title: '备注信息',
+          dataIndex: 'remark',
+          scopedSlots: { customRender: 'remark' }
         },
         {
           title: '排序',
@@ -86,12 +111,7 @@ export default {
         }
       ],
       // 加载数据方法 必须为 Promise 对象
-      loadData: param => {
-        return Api.list(Object.assign(param, this.queryParam))
-          .then(response => {
-            return response.data.list
-          })
-      }
+      loadData: param => Api.list(Object.assign(param, this.queryParam)).then(response => response.data.list)
     }
   },
   created () { },
