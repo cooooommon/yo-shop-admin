@@ -45,7 +45,19 @@ export function add (data) {
   return axios({
     url: api.store.add,
     method: 'post',
-    data: data
+    data
+  })
+}
+
+/**
+ * 编辑记录
+ * @param {*} data
+ */
+export function edit (data) {
+  return axios({
+    url: api.store.edit,
+    method: 'post',
+    data
   })
 }
 
@@ -57,7 +69,7 @@ export function recovery (data) {
   return axios({
     url: api.store.recovery,
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -69,7 +81,7 @@ export function del (data) {
   return axios({
     url: api.store.delete,
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -81,6 +93,6 @@ export function move (data) {
   return axios({
     url: api.store.move,
     method: 'post',
-    data: data
+    data
   })
 }

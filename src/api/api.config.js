@@ -20,6 +20,7 @@ export default {
     superLogin: 'store/superLogin',
     recycle: 'store/recycle',
     add: 'store/add',
+    edit: 'store/edit',
     recovery: 'store/recovery',
     delete: 'store/delete',
     move: 'store/move',
