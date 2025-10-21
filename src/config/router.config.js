@@ -72,12 +72,7 @@ export const asyncRouterMap = [
             path: '/setting/timer',
             component: () => import(/* webpackChunkName: "setting" */ '@/views/setting/timer'),
             meta: { title: '定时任务', keepAlive: false, permission: ['setting'] }
-          },
-          // {
-          //   path: '/setting/queue',
-          //   component: () => import(/* webpackChunkName: "setting" */ '@/views/setting/queue'),
-          //   meta: { title: '队列服务', keepAlive: false, permission: ['setting'] }
-          // },
+          }
         ]
       },
 
@@ -111,14 +106,14 @@ export const asyncRouterMap = [
  */
 export const constantRouterMap = [
   {
+    name: 'login',
     path: '/user',
     component: UserLayout,
     redirect: '/user/login',
     hidden: true,
     children: [
       {
-        // name: 'Login',
-        path: 'login',
+        path: '/user/login',
         meta: { title: '超级管理后台' },
         component: () => import(/* webpackChunkName: "user" */ '@/views/user/Login')
       }
